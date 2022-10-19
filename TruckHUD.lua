@@ -2033,6 +2033,19 @@ function FindSklad(x, y, z)
 end
 
 function loadEvents()
+
+    function sampev.onVehicleSync(vehicleId, data)
+        luChecker.vehicleSync(vehicleId, data)
+    end
+    function sampev.onTrailerSync(playerId, data)
+        luChecker.trailerSync(playerId, data)
+    end
+    function sampev.onVehicleStreamIn(vehicleId, data)
+        luChecker.vehicleStream(true, vehicleId, data)
+    end
+    function sampev.onVehicleStreamOut(vehicleId)
+        luChecker.vehicleStream(false, vehicleId)
+    end
     function sampev.onSendChat(message)
         antiflood = os.clock() * 1000
     end
@@ -3941,4 +3954,22 @@ function pttModule()
         pttCount = -1
         pttStart()
     end
+end
+
+--> LOAD & UNLOAD CHECKER
+
+luChecker = {
+    truckers = {}
+}
+
+function luChecker.vehicleStream(stream, vehicleId, data)
+
+end
+
+function luChecker.vehicleSync(playerId, data)
+
+end
+
+function luChecker.onVehicleSync(vehicleId, data)
+
 end
