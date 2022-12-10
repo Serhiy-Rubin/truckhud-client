@@ -4128,7 +4128,7 @@ function luChecker.checker()
             old_price = luChecker.price_set[1].old_price
             new_price = luChecker.price_set[1].new_price
             position_3dtext = luChecker.price_set[1].position
-            positioaan_trailer = luChecker.trailer_delete[1].position
+            position_trailer = luChecker.trailer_delete[1].position
 
             local dist = getDistanceBetweenCoords3d(position_3dtext.x,position_3dtext.y,position_3dtext.z,position_trailer.x,position_trailer.y,position_trailer.z)
             
