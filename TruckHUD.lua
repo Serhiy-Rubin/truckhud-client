@@ -4276,10 +4276,8 @@ function luChecker.checker()
                 local dist = getDistanceBetweenCoords3d(position_3dtext.x,position_3dtext.y,position_3dtext.z,position_trailer.x,position_trailer.y,position_trailer.z)
                 if dist < 50 then
                     local key = getPort(position_trailer.x,position_trailer.y,position_trailer.z)
-                    if key == "ls" or key == "sf" then
-                        if inifiles.Settings.luCheckerCargo >= 1 and inifiles.Settings.luCheckerCargo <= 3 then
-                            key = key..cargo_replace[inifiles.Settings.luCheckerCargo]
-                        end
+                    if inifiles.Settings.luCheckerCargo >= 1 and inifiles.Settings.luCheckerCargo <= 3 then
+                        key = key..cargo_replace[inifiles.Settings.luCheckerCargo]
                     end
                     solo_message_send = {
                         name = getNameById(playerId),
@@ -4314,7 +4312,7 @@ end
 function clear_old_value(key)
     local delete = {}
     for i = 1, #luChecker[key] do
-        if os.clock() * 1000 - luChecker[key][i].time > 3000 then
+        if os.clock() * 1000 - luChecker[key][i].time > 500 then
             delete[#delete+1] = i
         end
     end
