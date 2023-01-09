@@ -3542,7 +3542,7 @@ end
 function transponder_solo_message(info)
     if info.solo_data ~= nil then
         for sender, solo_data in pairs(info.solo_data) do
-            if (inifiles.blacklist[sender] ~= nil and not inifiles.blacklist[sender]) info.timestamp - solo_data.time < 5 and getNameById(tonumber(solo_data.id)) == solo_data.name then
+            if (inifiles.blacklist[sender] ~= nil and not inifiles.blacklist[sender]) and info.timestamp - solo_data.time < 5 and getNameById(tonumber(solo_data.id)) == solo_data.name then
                 if solo_data_antiflood[sender] == nil then
                     solo_data_antiflood[sender] = {}
                 end
@@ -3566,7 +3566,7 @@ function transponder_solo_message(info)
                         end
                         if not result_find then
                             if texts_of_reports[solo_data["cargo"]] ~= nil then
-                                local text = string.format("[TruckHUD]: %s[%s] %s %s", solo_data.name, solo_data.id, (solo_data.action == "load" and "загрузился на" or "разгрузил"), texts_of_reports[solo_data["cargo"]])
+                                local text = string.format("[TruckHUD]: %s[%s] %s %s. Отправил: %s", solo_data.name, solo_data.id, (solo_data.action == "load" and "загрузился на" or "разгрузил"), texts_of_reports[solo_data["cargo"]], sender)
                                 sampAddChatMessage(text,-1)
                             end
                         end
