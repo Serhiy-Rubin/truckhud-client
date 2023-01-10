@@ -4356,9 +4356,9 @@ function addChatMessage(text)
 end
 
 script_update = {
-    version_url = "http://gith.deadpoo.net/rubin/TruckHUD/raw/branch/master/version",
-    script_url = "http://gith.deadpoo.net/rubin/TruckHUD/raw/branch/master/TruckHUD.lua",
-    changelog_url = "http://gith.deadpoo.net/rubin/TruckHUD/raw/branch/master/changelog",
+    version_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/master/version",
+    script_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/master/TruckHUD.lua",
+    changelog_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/master/changelog",
     address_ini = "rubin-mods-updates.ini",
     main = function()
         local name = thisScript().name
