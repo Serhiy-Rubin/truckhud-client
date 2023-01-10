@@ -3230,7 +3230,8 @@ function transponder()
                 local result, myid = sampGetPlayerIdByCharHandle(PLAYER_PED)
                 local myname = sampGetPlayerNickname(myid)
 
-                if os.time() - solo_message_send.time > 5 then -- Очистить если данные устарели
+                if solo_message_send.time ~= 0 and os.time() - solo_message_send.time > 5 then -- Очистить если данные устарели
+                    say("Очистка solo_message - устарело!!!")
                     clearSoloMessage()
                 end
 
