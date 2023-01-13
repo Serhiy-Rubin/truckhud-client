@@ -2215,7 +2215,7 @@ function loadEvents()
                 return false
             end
         end
-        if string.find(message, " .+<.+>: .+") and inifiles ~= nil then
+        if string.find(message, " .+<.+>: .+") and not string.find(message, "%->Вопрос") and inifiles ~= nil then
             if string.find(message, my_nick) then
                 if string.find(message, "ЛС Н") then
                     delay.chatMon = 0
