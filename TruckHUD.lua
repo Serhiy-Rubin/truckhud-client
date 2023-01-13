@@ -4344,7 +4344,7 @@ function openURL(url, fpath)
         os.remove(fpath)
     end
 
-    if text:find("Not found") or text == "" then
+    if (text:find("Not found") and not text:find('"Not found"')) or text == "" then
         text = ""
         addChatMessage("Ќе удалось скачать обновление по ссылке:")
         addChatMessage(url)
