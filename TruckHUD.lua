@@ -347,25 +347,6 @@ function settings_load()
         end
     end
 
-    -- try(
-    --     function()
-    --         local file, error = io.open(AdressJson, "r")
-    --         if file then
-    --             inifiles = decodeJson(file:read("*a"))
-    --             io.close(file)
-    --         end
-    --     end,
-    --     function(e)
-    --         sampAddChatMessage("[TruckHUD] Ошибка чтения конфига! Сбрасываю конфиг!", 0xff0000)
-    --         local file, error = io.open(AdressJson, "w")
-    --         if file ~= nil then
-    --             file:write(encodeJson(table_std))
-    --             file:flush()
-    --             io.close(file)
-    --         end
-    --     end
-    -- )
-
     local readJson = function()
         local file, error = io.open(AdressJson, "r")
         if file then
@@ -998,12 +979,6 @@ function doPair()
                 sampAddChatMessage("Режим АВТО TruckHUD выключен!", -1)
             end
         end
-
-        -- Проверка напарника на противоположное место
-        -- pair_table["pos"]["x"], pair_table["pos"]["y"], pair_table["pos"]["z"]
-
-        -- Содержать переменную готовности локального перса
-        -- Содержать переменную готовности напарника
 
         if pair_table["pos"] ~= nil then
             local x, y, z = getCharCoordinates(playerPed)
@@ -2731,11 +2706,6 @@ function loadEvents()
                             prices_3dtext[k .. "n"], prices_3dtext[k .. "y"], prices_3dtext[k .. "l"] = cargoN, cargoY, cargoL
                             prices_3dtext_id[k .. "n"], prices_3dtext_id[k .. "y"], prices_3dtext_id[k .. "l"] = id, id, id
                             prices_3dtext_pos[k .. "n"], prices_3dtext_pos[k .. "y"], prices_3dtext_pos[k .. "l"] = position, position, position
-                            -- for k, v in pairs(prices_3dtext) do
-                            --     if string.find(tostring(prices_3dtext[k]), "99") then
-                            --         prices_3dtext[k] = tonumber(prices_3dtext[k]) + 1
-                            --     end
-                            -- end
                             local port = (text:find("ЛС") and "ЛС" or "СФ")
                             local ctext =
                                 string.format(
