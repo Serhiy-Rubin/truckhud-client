@@ -191,7 +191,7 @@ function main()
     server = sampGetCurrentServerName():gsub("|", "")
     server =
         (server:find("02") and "Two" or
-        (server:find("Revolution") and "Revolution" or
+        (server:find("Revo") and "Revolution" or
             (server:find("Legacy") and "Legacy" or (server:find("Classic") and "Classic" or
         (server:find("Zero Two") and "Two" or "")))))
     if server == "" then
