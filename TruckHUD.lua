@@ -172,6 +172,7 @@ afk_solo_message_false = 0
 function main()
     if not isSampLoaded() or not isSampfuncsLoaded() then return end
     while not isSampAvailable() do wait(0) end
+    lua_thread.create(script_update.main)
 
     try(function()
         sampev = require "lib.samp.events"
@@ -224,8 +225,6 @@ function main()
     lua_thread.create(renderTruckers)
     lua_thread.create(luChecker.checker)
     lua_thread.create(doCruise)
-
-    lua_thread.create(script_update.main)
 
 
 
