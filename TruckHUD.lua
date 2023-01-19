@@ -1,6 +1,6 @@
 script_name("TruckHUD")
 script_author("Serhiy_Rubin")
-script_version("2209011")
+script_version("19.01.2023")
 
 local inicfg = require "inicfg"
 local dlstatus = require("moonloader").download_status
@@ -235,7 +235,7 @@ function main()
     while true do
         wait(0)
         if os.time() - live > 3 then
-            afk_solo_message_false = os.time() 
+            afk_solo_message_false = os.time()
         end
         live = os.time()
         logAvailable()
@@ -1166,7 +1166,7 @@ function doRenderStats()
                         (workload == 1 and "Un" or "") ..
                             "Load: " .. inifiles.Price[(workload == 1 and "UnLoad" or "Load")] .. "] " or
             " {" .. autoColor .. "}[" .. (workload == 1 and "Un" or "") .. "Load] ")
-        
+
 
         if os.difftime(msk_timestamp, timer) > 178 and isPairModeActive() and os.time() - pair_afk_stop.auto_stop <= 3 and (unload_location or load_location) then
             printStyledString("Wait afk " .. (3 - (os.time() - pair_afk_stop.auto_stop)), 1111, 5)
@@ -3192,7 +3192,7 @@ function clearSoloMessage()
 end
 
 function doPair_G()
-    if pair_yes ~= nil then 
+    if pair_yes ~= nil then
         if os.time() - pair_yes.time < 60 then
             if wasKeyPressed(vkeys["VK_G"]) then
                 pair_mode_id = tonumber(pair_yes.id)
@@ -4343,7 +4343,7 @@ function openURL(url, fpath)
     local file_download = false
     local download_final = false
 
- 
+
     if doesFileExist(fpath) then
         os.remove(fpath)
     end
@@ -4357,7 +4357,7 @@ function openURL(url, fpath)
         end
     end
     )
-    
+
     repeat
         wait(1000)
     until download_final or file_download
@@ -4530,7 +4530,7 @@ script_update = {
                 inicfg.save(ini, script_update.address_ini)
                 script_update.menu.show()
             end
-            
+
             local text = ""
             for i = 1, #script_update.menu2.text do
                 text = text..script_update.menu2.text[i].."\n"
