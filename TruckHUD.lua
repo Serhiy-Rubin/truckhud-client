@@ -4468,8 +4468,6 @@ script_update = {
     menu = {
         text = {},
         dialog = {},
-        text2 = {},
-        dialog2 = {},
         init = function()
             if not sampIsChatCommandDefined("rubin-mods") then
                 sampAddChatMessage("{667dff}[RUBIN MODS]{FFFFFF} Управление обновлениями скриптов: /rubin-mods", 0xFFFFFFFF)
