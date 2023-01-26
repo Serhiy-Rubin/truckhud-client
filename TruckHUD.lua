@@ -2808,9 +2808,9 @@ function loadEvents()
             end
         end, Cid)
     end
-    utf8({ "sampev", "onShowDialog" }, "AnsiToUtf8")
-    utf8({ "sampev", "onServerMessage" }, "AnsiToUtf8")
-    utf8({ "sampev", "onCreate3DText" }, "AnsiToUtf8")
+    utf8({ "sampev", "onShowDialog" }, "AnsiToUtf8", "Utf8ToAnsi")
+    utf8({ "sampev", "onServerMessage" }, "AnsiToUtf8", "Utf8ToAnsi")
+    utf8({ "sampev", "onCreate3DText" }, "AnsiToUtf8", "Utf8ToAnsi")
 end
 
 function isTruck3dTextDefined(id)
