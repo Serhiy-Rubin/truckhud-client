@@ -1,6 +1,6 @@
 script_name("TruckHUD")
 script_author("Serhiy_Rubin")
-script_version("27.01.2023")
+script_version("28.01.2023")
 
 local inicfg = require "inicfg"
 local dlstatus = require("moonloader").download_status
@@ -4269,9 +4269,9 @@ function addChatMessage(text)
 end
 
 script_update = {
-    version_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/test-utf-8/version",
-    script_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/test-utf-8/TruckHUD.lua",
-    changelog_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/test-utf-8/changelog",
+    version_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/master/version",
+    script_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/master/TruckHUD.lua",
+    changelog_url = "http://git.deadpoo.net/rubin/TruckHUD/raw/branch/master/changelog",
     address_ini = "rubin-mods-updates.ini",
     main = function()
         local name = thisScript().name
