@@ -1,6 +1,6 @@
 script_name("TruckHUD")
 script_author("Serhiy_Rubin")
-script_version("22.01.2023")
+script_version("27.01.2023")
 
 local inicfg = require "inicfg"
 local dlstatus = require("moonloader").download_status
