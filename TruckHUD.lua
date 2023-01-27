@@ -1,6 +1,6 @@
 script_name("TruckHUD")
 script_author("Serhiy_Rubin")
-script_version("28.01.2023")
+script_version("27.01.2023-1")
 
 local inicfg = require "inicfg"
 local dlstatus = require("moonloader").download_status
@@ -365,6 +365,8 @@ function settings_load()
                     file:flush()
                     io.close(file)
                 end
+            else
+                inifiles["version"] = thisScript().version
             end
             if inifiles == nil then
                 sampAddChatMessage("[TruckHUD] Ошибка чтения конфига! Сбрасываю конфиг!", 0xff0000)
