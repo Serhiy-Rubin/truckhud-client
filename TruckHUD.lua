@@ -1,6 +1,6 @@
 script_name("TruckHUD")
 script_author("Serhiy_Rubin")
-script_version("28.01.23.2")
+script_version("30.01.23")
 
 local inicfg = require "inicfg"
 local dlstatus = require("moonloader").download_status
@@ -606,7 +606,7 @@ function doDialog()
                     if script_run then
                         delay.paycheck = 1
                     end
-                    menu[i].run = script_run
+                    menu[1].run = script_run
                     ShowDialog1(1)
                 end
                 if str:find("Сменить позицию статистики с таймером") then
@@ -2163,7 +2163,7 @@ function loadEvents()
                 if script_run then
                     delay.paycheck = 1
                 end
-                menu[i].run = script_run
+                menu[1].run = script_run
                 return false
             end
             if params:lower() == " auto" then
