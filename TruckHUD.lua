@@ -1,6 +1,6 @@
 script_name("TruckHUD")
 script_author("Serhiy_Rubin")
-script_version("14.03.2023")
+script_version("30.06.2023")
 
 local inicfg = require "inicfg"
 local dlstatus = require("moonloader").download_status
@@ -197,7 +197,8 @@ function main()
         (server:find("Revo") and "Revolution" or
             (server:find("Legacy") and "Legacy" or (server:find("Classic") and "Classic" or
         (server:find("Zero Two") and "Two" or 
-        (server:find("TEST") and "TEST" or "" ))))))
+        (server:find("TEST") and "TEST" or 
+        (server:find("Underground") and "Underground" or "" )))))))
     if server == "" then
         thisScript():unload()
     end
